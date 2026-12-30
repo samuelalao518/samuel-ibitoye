@@ -14,7 +14,10 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     }, 60);
   };
 
-  Promise.all(lastButton.getAnimations().map(a => a.finished)).then(type, type);
+  // Wait until the styles have loaded, or there is no animation to wait for yet
+  const start = () => Promise.all(lastButton.getAnimations().map(a => a.finished)).then(type, type);
+  if (document.readyState === 'complete') start();
+  else window.addEventListener('load', start);
 }
 
 // Share button: opens the share menu, or copies the link
